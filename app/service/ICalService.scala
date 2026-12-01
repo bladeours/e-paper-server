@@ -42,12 +42,13 @@ class ICalServiceImpl @Inject()(val config: Configuration) extends ICalService w
       logger.debug(s"fetching events from $icsUrl")
       val stream = new URI(icsUrl).toURL.openStream()
       val ical = Biweekly.parse(stream).first
-
       ical.getEvents.asScala
         .flatMap { event =>
-
+          if(event.getSummary.getValue.contains("teatralne"))  {
+            println(s"$event ------- ${event.getRecurrenceDates}")
+          }
           val iterator = event.getDateIterator(TimeZone.getTimeZone(zoneId))
-          iterator.advanceTo(Date.from(Instant.now().minus(7, ChronoUnit.DAYS)))
+          iterator.advanceTo(Date.from(Instant.now().minus(6, ChronoUnit.DAYS)))
 
           val startDateTime = (if iterator.hasNext then iterator.next() else event.getDateStart.getValue).toInstant.atZone(zoneId).toLocalDateTime
           val endDateTime = event.getDateEnd.getValue.toInstant.atZone(zoneId).toLocalDateTime

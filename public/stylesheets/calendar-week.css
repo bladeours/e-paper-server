@@ -167,6 +167,7 @@ body {
     list-style: none;
     padding: 0;
     margin: 0;
+    font-weight: bold;
 }
 
 #todos li {
@@ -208,5 +209,5 @@ body {
 
 .todo-current-temp .hour {
     font-size: 15px;
-    font-weight: normal;
+    /*font-weight: normal;*/
 }
