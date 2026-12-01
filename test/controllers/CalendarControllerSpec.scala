@@ -10,7 +10,7 @@ import org.scalatestplus.play.*
 import play.api.mvc.*
 import play.api.test.*
 import play.api.test.Helpers.*
-import service.{CalendarService, ICalService}
+import service.{CalendarService, ICalService, NextcloudService}
 
 import scala.concurrent.{ExecutionContextExecutor, Future}
 
@@ -27,11 +27,12 @@ class CalendarControllerSpec
     "return Ok with combined bytes when service succeeds" in {
       val mockService = mock[CalendarService]
       val mockIcalService = mock[ICalService]
+      val mockNextcloudServce = mock[NextcloudService]
 
       when(mockService.getCalendar(any[String])(using ArgumentMatchers.eq(ec)))
         .thenReturn(Future.successful((Array[Byte](1, 2), Array[Byte](3, 4))))
 
-      val controller = new CalendarController(Helpers.stubControllerComponents(), mockService, mockIcalService, null)
+      val controller = new CalendarController(Helpers.stubControllerComponents(), mockService, mockIcalService, mockNextcloudServce, null)
 
       val result = controller.getCalendarWeek.apply(FakeRequest())
 
@@ -43,10 +44,12 @@ class CalendarControllerSpec
     "return InternalServerError with JSON when service fails" in {
       val mockService = mock[CalendarService]
       val mockIcalService = mock[ICalService]
+      val mockNextcloudServce = mock[NextcloudService]
+
       when(mockService.getCalendar(any[String])(using ArgumentMatchers.eq(ec)))
         .thenReturn(Future.failed(new RuntimeException("boom")))
 
-      val controller = new CalendarController(Helpers.stubControllerComponents(), mockService, mockIcalService, null)
+      val controller = new CalendarController(Helpers.stubControllerComponents(), mockService, mockIcalService, mockNextcloudServce, null)
 
       val result = controller.getCalendarWeek.apply(FakeRequest())
 
