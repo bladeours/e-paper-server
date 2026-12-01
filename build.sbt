@@ -13,6 +13,7 @@ libraryDependencies += guice
 libraryDependencies += "org.scalatestplus.play" %% "scalatestplus-play" % "7.0.0" % Test
 libraryDependencies += "com.microsoft.playwright" % "playwright" % "1.40.0"
 libraryDependencies += "net.sf.biweekly" % "biweekly" % "0.6.8"
+libraryDependencies += "com.softwaremill.sttp.client4" %% "core" % "4.0.27"
 
 
 Docker / daemonUserUid  := Some("1000")

@@ -1,4 +1,4 @@
-@(lat: String, long: String, events: String, counterStart: String, counterEnd: String)
+@(lat: String, long: String, events: String, counterStart: String, counterEnd: String, todos: List[String])
 
 <!DOCTYPE html>
 <html>
@@ -16,8 +16,9 @@
             <div id="calendar-top"></div>
             <div id="calendar-bottom-wrapper">
                 <div id="calendar-bottom"></div>
-                <div id="counter"></div>
+                <div id="counter" style="display: none;"></div>
                 <div id="weather" style="display: none;"></div>
+                <div id="todos" style="display: block;"></div>
             </div>
         </div>
         <script src="https://cdn.jsdelivr.net/npm/fullcalendar@@6.1.15/locales-all.global.min.js"></script>
@@ -41,6 +42,8 @@
         data-target="@counterEnd"
         >
         </script>
+        <script src='@routes.Assets.versioned("javascripts/todos.js")'
+                data-todos='@Html(play.api.libs.json.Json.toJson(todos).toString())'></script>
         <script src='@routes.Assets.versioned("javascripts/calendar.js")'
         data-events='@events'></script>
 
@@ -51,7 +54,7 @@
                     const today = new Date();
 
                     if (targetDate < today) {
-                        document.getElementById('weather').style.display = 'block';
+                        // document.getElementById('weather').style.display = 'block';
                         document.getElementById('counter').style.display = 'none';
                     }
                 });

@@ -3,7 +3,7 @@ package controllers
 import play.api.*
 import play.api.libs.json.Json
 import play.api.mvc.*
-import service.{CalendarService, ICalService}
+import service.{CalendarService, ICalService, NextcloudService}
 
 import javax.inject.*
 import scala.concurrent.ExecutionContext.Implicits.global
@@ -12,6 +12,7 @@ import scala.concurrent.ExecutionContext.Implicits.global
 class CalendarController @Inject()(val controllerComponents: ControllerComponents,
                                    val calendarService: CalendarService,
                                    val iCalService: ICalService,
+                                   val nextcloudService: NextcloudService,
                                    val config: Configuration) extends BaseController with Logging {
 
   def getCalendarWeek: Action[AnyContent] = Action.async { implicit request: Request[AnyContent] =>
@@ -38,6 +39,6 @@ class CalendarController @Inject()(val controllerComponents: ControllerComponent
     val lat = config.get[String]("lat")
     val counterStart = config.getOptional[String]("counterStart").getOrElse("1990-01-01")
     val counterEnd = config.getOptional[String]("counterEnd").getOrElse("1990-01-01")
-    Ok(views.html.calendarWeek(lat, long, iCalService.fetchEvents(), counterStart, counterEnd))
+    Ok(views.html.calendarWeek(lat, long, iCalService.fetchEvents(), counterStart, counterEnd, nextcloudService.getTodos()))
   }
 }

@@ -15,22 +15,11 @@ document.addEventListener("DOMContentLoaded", function () {
         events: events
     };
 
-    function getMonday(d) {
-        let date = new Date(d);
-        let day = date.getDay();
-        if (day === 0) {
-            day = 7;
-        }
-        date.setDate(date.getDate() - day + 1);
-        return date;
-    }
-
     // Top calendar (Mon–Thu)
     const topCal = new FullCalendar.Calendar(topEl, {
         ...commonOptions,
         initialView: "dayGrid",
         visibleRange: function (currentDate) {
-            // let start = getMonday(currentDate);
             let start = new Date(currentDate);
             start.setDate(start.getDate() - 1);
             let end = new Date(start);
@@ -44,7 +33,6 @@ document.addEventListener("DOMContentLoaded", function () {
         ...commonOptions,
         initialView: "dayGrid",
         visibleRange: function (currentDate) {
-            // let start = getMonday(currentDate);
             let start = new Date(currentDate);
             start.setDate(start.getDate() - 1);
             start.setDate(start.getDate() + 4);

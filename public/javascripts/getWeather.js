@@ -43,10 +43,11 @@ async function fetchWithRetry(url, retries = 5, delay = 1000) {
     }
 }
 
-fetchWithRetry(url)
+// single fetch, shared by everyone
+window.weatherData = fetchWithRetry(url)
     .then(data => {
+        // 1) render the weather panel like before
         const hours = [8, 12, 16, 20];
-
         const currentTemp = data.current_weather.temperature;
         const currentCode = data.current_weather.weathercode;
         const currentIcon = getWeatherIcon(currentCode, true);
@@ -70,8 +71,13 @@ fetchWithRetry(url)
         });
 
         document.getElementById("weather").innerHTML = html;
+
+        // 2) share the current weather with other scripts (todos.js)
+        return data.current_weather;
     })
     .catch(err => {
-        document.getElementById("weather").innerHTML = `<p class="error">Couldn’t load weather data. Please try again later.</p>`;
-        console.error("Weather fetch failed after 5 retries:", err);
+        document.getElementById("weather").innerHTML =
+            `<p class="error">Couldn’t load weather data. Please try again later.</p>`;
+        console.error("Weather fetch failed:", err);
+        return null;   // so todos.js can still await safely
     });
