@@ -44,9 +44,6 @@ class ICalServiceImpl @Inject()(val config: Configuration) extends ICalService w
       val ical = Biweekly.parse(stream).first
       ical.getEvents.asScala
         .flatMap { event =>
-          if(event.getSummary.getValue.contains("teatralne"))  {
-            println(s"$event ------- ${event.getRecurrenceDates}")
-          }
           val iterator = event.getDateIterator(TimeZone.getTimeZone(zoneId))
           iterator.advanceTo(Date.from(Instant.now().minus(6, ChronoUnit.DAYS)))
 
